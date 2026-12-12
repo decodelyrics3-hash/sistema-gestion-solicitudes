@@ -1,0 +1,1 @@
+package pe.edu.upsjb.solicitudes.patterns;import org.springframework.stereotype.Component;@Component public class ObservadorAuditoria implements Observador {public void actualizar(EventoEstado e,String destino){System.out.println("AUDITORIA: "+e);}}

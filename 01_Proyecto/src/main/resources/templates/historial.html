@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Historial de Solicitud</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            color: #172b4d;
+            margin: 0;
+        }
+
+        header {
+            background: #123a68;
+            color: white;
+            padding: 25px 6%;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #e6eff9;
+        }
+
+        .button {
+            display: inline-block;
+            background: #145e9c;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Historial de Solicitud</h1>
+    <p>Seguimiento y auditoría de transiciones</p>
+</header>
+
+<main>
+
+    <section>
+
+        <h2>Información de la solicitud</h2>
+
+        <p>
+            <strong>Código:</strong>
+
+            <span th:text="${solicitud.codigo}"></span>
+        </p>
+
+        <p>
+            <strong>Cliente:</strong>
+
+            <span th:text="${solicitud.cliente.nombre}"></span>
+        </p>
+
+        <p>
+            <strong>Estado actual:</strong>
+
+            <span th:text="${solicitud.estado}"></span>
+        </p>
+
+        <p>
+            <strong>Versión:</strong>
+
+            <span th:text="${solicitud.version}"></span>
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Historial de transiciones</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Estado anterior</th>
+                        <th>Estado nuevo</th>
+                        <th>Detalle</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="h : ${historial}">
+
+                        <td th:text="${h.id}"></td>
+
+                        <td th:text="${h.anterior}"></td>
+
+                        <td th:text="${h.nuevo}"></td>
+
+                        <td th:text="${h.detalle}"></td>
+
+                        <td th:text="${h.fechaCambio}"></td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(historial)}">
+
+                        <td colspan="5">
+                            Esta solicitud todavía no tiene
+                            transiciones registradas.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <a th:href="@{/}"
+       class="button">
+        Volver al dashboard
+    </a>
+
+</main>
+
+</body>
+</html>

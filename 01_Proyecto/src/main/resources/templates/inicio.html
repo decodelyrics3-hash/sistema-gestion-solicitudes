@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Sistema de Gestión de Solicitudes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f2f5f9;
+            color: #172b4d;
+        }
+
+        header {
+            background: #123a68;
+            color: white;
+            padding: 25px 6%;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        header p {
+            margin: 0;
+            color: #dce9f8;
+        }
+
+        nav {
+            background: #ffffff;
+            padding: 15px 6%;
+            border-bottom: 1px solid #dce3eb;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 5px 15px 5px 0;
+            color: #123a68;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #123a68;
+        }
+
+        h3 {
+            color: #234e78;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: #e9f4fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #145e9c;
+        }
+
+        .card h2 {
+            margin: 12px 0 0;
+            font-size: 28px;
+        }
+
+        .card b {
+            font-size: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #bbc7d5;
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        button,
+        .button {
+            display: inline-block;
+            background: #145e9c;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        button:hover,
+        .button:hover {
+            background: #0d4576;
+        }
+
+        .danger {
+            background: #b42318;
+        }
+
+        .danger:hover {
+            background: #8e1b12;
+        }
+
+        .secondary {
+            background: #60758b;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e5ec;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #e6eff9;
+            color: #123a68;
+        }
+
+        tr:hover {
+            background: #f8fbff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            background: #e6eff9;
+            color: #123a68;
+        }
+
+        .mensaje {
+            padding: 15px;
+            background: #e3f5e8;
+            color: #176534;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            padding: 15px;
+            background: #fde8e7;
+            color: #a61b1b;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        details {
+            margin: 8px 0;
+        }
+
+        summary {
+            cursor: pointer;
+            color: #145e9c;
+            font-weight: bold;
+        }
+
+        .form-inline {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .paginacion {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .paginacion a {
+            padding: 8px 12px;
+            background: #e6eff9;
+            color: #123a68;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .paginacion a.activo {
+            background: #145e9c;
+            color: white;
+        }
+
+        .resumen-estados {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .estado-item {
+            background: #f1f5fa;
+            border: 1px solid #e0e7ef;
+            padding: 12px;
+            border-radius: 8px;
+            min-width: 130px;
+        }
+
+        .estado-item strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #60758b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 0 10px;
+            }
+
+            section {
+                padding: 15px;
+            }
+
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sistema de Gestión de Solicitudes</h1>
+
+    <p>
+        Arquitectura de Software |
+        Spring Boot |
+        Thymeleaf |
+        Spring Data JPA |
+        PostgreSQL
+    </p>
+</header>
+
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#solicitudes">Solicitudes</a>
+    <a href="#clientes">Clientes</a>
+    <a href="#tecnicos">Técnicos</a>
+</nav>
+
+<main>
+
+    <!-- =========================================== -->
+    <!-- MENSAJES -->
+    <!-- =========================================== -->
+
+    <div th:if="${mensaje}"
+         class="mensaje"
+         th:text="${mensaje}">
+    </div>
+
+    <div th:if="${error}"
+         class="error"
+         th:text="${error}">
+    </div>
+
+
+    <!-- =========================================== -->
+    <!-- DASHBOARD -->
+    <!-- =========================================== -->
+
+    <section id="dashboard">
+
+        <h2>Dashboard dinámico</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <b>Total de solicitudes</b>
+
+                <h2 th:text="${dashboard.total}">
+                    0
+                </h2>
+            </div>
+
+            <div class="card">
+                <b>Urgentes y críticas abiertas</b>
+
+                <h2 th:text="${dashboard.urgentesCriticasAbiertas}">
+                    0
+                </h2>
+            </div>
+
+            <div class="card">
+                <b>Ingresos por servicios resueltos</b>
+
+                <h2>
+                    S/
+                    <span th:text="${dashboard.ingresosResueltas}">
+                        0.00
+                    </span>
+                </h2>
+            </div>
+
+            <div class="card">
+                <b>Clientes registrados</b>
+
+                <h2 th:text="${#lists.size(clientes)}">
+                    0
+                </h2>
+            </div>
+
+            <div class="card">
+                <b>Técnicos registrados</b>
+
+                <h2 th:text="${#lists.size(tecnicos)}">
+                    0
+                </h2>
+            </div>
+
+        </div>
+
+        <h3>Distribución por estado</h3>
+
+        <div class="resumen-estados">
+
+            <div class="estado-item"
+                 th:each="e : ${dashboard.estados}">
+
+                <span th:text="${e.key}">
+                    ESTADO
+                </span>
+
+                <strong th:text="${e.value}">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+        <h3>Carga de trabajo por técnico</h3>
+
+        <div class="resumen-estados">
+
+            <div class="estado-item"
+                 th:each="e : ${dashboard.cargaTecnicos}">
+
+                <span th:text="${e.key}">
+                    Técnico
+                </span>
+
+                <strong th:text="${e.value}">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================== -->
+    <!-- REGISTRAR SOLICITUD -->
+    <!-- =========================================== -->
+
+    <section>
+
+        <h2>Registrar nueva solicitud</h2>
+
+        <form method="post"
+              th:action="@{/web/solicitudes}">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Cliente</label>
+
+                    <select name="clienteId" required>
+
+                        <option value="">
+                            Seleccionar cliente
+                        </option>
+
+                        <option th:each="c : ${clientes}"
+                                th:value="${c.id}"
+                                th:text="${c.nombre}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label>Tipo de servicio</label>
+
+                    <select name="tipo" required>
+
+                        <option th:each="t : ${tipos}"
+                                th:value="${t}"
+                                th:text="${t}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label>Cantidad de equipos</label>
+
+                    <input type="number"
+                           name="equipos"
+                           min="1"
+                           max="10"
+                           value="1"
+                           required>
+                </div>
+
+                <div>
+                    <label>Prioridad</label>
+
+                    <select name="prioridad" required>
+
+                        <option th:each="p : ${prioridades}"
+                                th:value="${p}"
+                                th:text="${p}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <button type="submit">
+                        Registrar solicitud
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- =========================================== -->
+    <!-- FILTROS -->
+    <!-- =========================================== -->
+
+    <section id="solicitudes">
+
+        <h2>Gestión de solicitudes</h2>
+
+        <h3>Filtros combinables</h3>
+
+        <form method="get"
+              th:action="@{/}">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Estado</label>
+
+                    <select name="estado">
+
+                        <option value="">
+                            Todos
+                        </option>
+
+                        <option th:each="e : ${estados}"
+                                th:value="${e}"
+                                th:text="${e}"
+                                th:selected="${e == filtroEstado}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label>Prioridad</label>
+
+                    <select name="prioridad">
+
+                        <option value="">
+                            Todas
+                        </option>
+
+                        <option th:each="p : ${prioridades}"
+                                th:value="${p}"
+                                th:text="${p}"
+                                th:selected="${p == filtroPrioridad}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label>Técnico</label>
+
+                    <select name="tecnico">
+
+                        <option value="">
+                            Todos
+                        </option>
+
+                        <option th:each="t : ${tecnicos}"
+                                th:value="${t.id}"
+                                th:text="|${t.id} - ${t.nombre}|"
+                                th:selected="${t.id == filtroTecnico}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label>Cliente</label>
+
+                    <select name="cliente">
+
+                        <option value="">
+                            Todos
+                        </option>
+
+                        <option th:each="c : ${clientes}"
+                                th:value="${c.id}"
+                                th:text="${c.nombre}"
+                                th:selected="${c.id == filtroCliente}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label>Desde</label>
+
+                    <input type="date"
+                           name="desde"
+                           th:value="${filtroDesde}">
+                </div>
+
+                <div>
+                    <label>Hasta</label>
+
+                    <input type="date"
+                           name="hasta"
+                           th:value="${filtroHasta}">
+                </div>
+
+                <div>
+                    <button type="submit">
+                        Aplicar filtros
+                    </button>
+                </div>
+
+                <div>
+                    <a th:href="@{/}"
+                       class="button secondary">
+                        Limpiar filtros
+                    </a>
+                </div>
+
+            </div>
+
+        </form>
+
+        <h3>Solicitudes registradas</h3>
+
+        <p>
+            Registros encontrados:
+
+            <strong th:text="${totalRegistros}">
+                0
+            </strong>
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Código</th>
+                        <th>Cliente</th>
+                        <th>Tipo</th>
+                        <th>Equipos</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                        <th>Técnico</th>
+                        <th>Total</th>
+                        <th>Versión</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="s : ${solicitudes.content}">
+
+                        <td th:text="${s.id}"></td>
+
+                        <td th:text="${s.codigo}"></td>
+
+                        <td th:text="${s.cliente.nombre}"></td>
+
+                        <td th:text="${s.tipo}"></td>
+
+                        <td th:text="${s.equipos}"></td>
+
+                        <td th:text="${s.prioridad}"></td>
+
+                        <td>
+                            <span class="badge"
+                                  th:text="${s.estado}">
+                            </span>
+                        </td>
+
+                        <td th:text="${s.tecnico != null ? s.tecnico.nombre : 'Sin asignar'}">
+                        </td>
+
+                        <td th:text="${s.costoTotal}"></td>
+
+                        <td th:text="${s.version}"></td>
+
+                        <td>
+
+                            <div class="acciones">
+
+                                <a class="button"
+                                   th:href="@{/web/solicitudes/{id}/historial(id=${s.id})}">
+                                    Historial
+                                </a>
+
+                            </div>
+
+                            <details>
+
+                                <summary>
+                                    Cambiar estado
+                                </summary>
+
+                                <form method="post"
+                                      th:action="@{/web/estado}">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${s.id}">
+
+                                    <input type="hidden"
+                                           name="version"
+                                           th:value="${s.version}">
+
+                                    <div class="form-inline">
+
+                                        <div>
+                                            <label>Nuevo estado</label>
+
+                                            <select name="destino"
+                                                    required>
+
+                                                <option th:each="e : ${estados}"
+                                                        th:value="${e}"
+                                                        th:text="${e}">
+                                                </option>
+
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label>Técnico</label>
+
+                                            <select name="tecnicoId">
+
+                                                <option value="">
+                                                    Sin cambio
+                                                </option>
+
+                                                <option th:each="t : ${tecnicos}"
+                                                        th:if="${t.activo}"
+                                                        th:value="${t.id}"
+                                                        th:text="|${t.id} - ${t.nombre} (${t.especialidad})|">
+                                                </option>
+
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label>Detalle o diagnóstico</label>
+
+                                            <textarea name="detalle"
+                                                      rows="2"
+                                                      placeholder="Motivo, observación o diagnóstico"></textarea>
+                                        </div>
+
+                                        <div>
+                                            <button type="submit">
+                                                Guardar cambio
+                                            </button>
+                                        </div>
+
+                                    </div>
+
+                                </form>
+
+                            </details>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${solicitudes.empty}">
+                        <td colspan="11">
+                            No existen solicitudes para los filtros seleccionados.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PAGINACIÓN -->
+
+        <div class="paginacion"
+             th:if="${totalPaginas > 1}">
+
+            <a th:if="${paginaActual > 0}"
+               th:href="@{/(page=${paginaActual - 1},
+                            estado=${filtroEstado},
+                            prioridad=${filtroPrioridad},
+                            tecnico=${filtroTecnico},
+                            cliente=${filtroCliente},
+                            desde=${filtroDesde},
+                            hasta=${filtroHasta})}">
+                Anterior
+            </a>
+
+            <a th:each="i : ${#numbers.sequence(0, totalPaginas - 1)}"
+               th:text="${i + 1}"
+               th:classappend="${i == paginaActual} ? 'activo' : ''"
+               th:href="@{/(page=${i},
+                            estado=${filtroEstado},
+                            prioridad=${filtroPrioridad},
+                            tecnico=${filtroTecnico},
+                            cliente=${filtroCliente},
+                            desde=${filtroDesde},
+                            hasta=${filtroHasta})}">
+            </a>
+
+            <a th:if="${paginaActual < totalPaginas - 1}"
+               th:href="@{/(page=${paginaActual + 1},
+                            estado=${filtroEstado},
+                            prioridad=${filtroPrioridad},
+                            tecnico=${filtroTecnico},
+                            cliente=${filtroCliente},
+                            desde=${filtroDesde},
+                            hasta=${filtroHasta})}">
+                Siguiente
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================== -->
+    <!-- CLIENTES -->
+    <!-- =========================================== -->
+
+    <section id="clientes">
+
+        <h2>Administración de clientes</h2>
+
+        <h3>Registrar cliente</h3>
+
+        <form method="post"
+              th:action="@{/web/clientes}">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Nombre</label>
+                    <input name="nombre"
+                           required>
+                </div>
+
+                <div>
+                    <label>Documento</label>
+                    <input name="documento"
+                           required>
+                </div>
+
+                <div>
+                    <label>Correo</label>
+                    <input name="correo"
+                           type="email"
+                           required>
+                </div>
+
+                <div>
+                    <label>
+                        <input type="checkbox"
+                               name="corporativo">
+                        Cliente corporativo
+                    </label>
+                </div>
+
+                <div>
+                    <button type="submit">
+                        Registrar
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+        <h3>Clientes registrados</h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Documento</th>
+                        <th>Correo</th>
+                        <th>Corporativo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="c : ${clientes}">
+
+                        <td th:text="${c.id}"></td>
+
+                        <td th:text="${c.nombre}"></td>
+
+                        <td th:text="${c.documento}"></td>
+
+                        <td th:text="${c.correo}"></td>
+
+                        <td th:text="${c.corporativo ? 'Sí' : 'No'}">
+                        </td>
+
+                        <td>
+
+                            <details>
+                                <summary>Editar</summary>
+
+                                <form method="post"
+                                      th:action="@{/web/clientes/{id}/editar(id=${c.id})}">
+
+                                    <div class="form-inline">
+
+                                        <input name="nombre"
+                                               th:value="${c.nombre}"
+                                               required>
+
+                                        <input name="documento"
+                                               th:value="${c.documento}"
+                                               required>
+
+                                        <input name="correo"
+                                               type="email"
+                                               th:value="${c.correo}"
+                                               required>
+
+                                        <label>
+                                            <input type="checkbox"
+                                                   name="corporativo"
+                                                   th:checked="${c.corporativo}">
+                                            Corporativo
+                                        </label>
+
+                                        <button type="submit">
+                                            Guardar
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </details>
+
+                            <form method="post"
+                                  th:action="@{/web/clientes/{id}/eliminar(id=${c.id})}"
+                                  onsubmit="return confirm('¿Eliminar este cliente?');">
+
+                                <button type="submit"
+                                        class="danger">
+                                    Eliminar
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================== -->
+    <!-- TÉCNICOS -->
+    <!-- =========================================== -->
+
+    <section id="tecnicos">
+
+        <h2>Administración de técnicos</h2>
+
+        <h3>Registrar técnico</h3>
+
+        <form method="post"
+              th:action="@{/web/tecnicos}">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Nombre</label>
+
+                    <input name="nombre"
+                           required>
+                </div>
+
+                <div>
+                    <label>Especialidad</label>
+
+                    <select name="especialidad">
+
+                        <option th:each="e : ${especialidades}"
+                                th:value="${e}"
+                                th:text="${e}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label>
+                        <input type="checkbox"
+                               name="activo"
+                               checked>
+                        Técnico activo
+                    </label>
+                </div>
+
+                <div>
+                    <button type="submit">
+                        Registrar
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+        <h3>Técnicos registrados</h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Especialidad</th>
+                        <th>Activo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="t : ${tecnicos}">
+
+                        <td th:text="${t.id}"></td>
+
+                        <td th:text="${t.nombre}"></td>
+
+                        <td th:text="${t.especialidad}"></td>
+
+                        <td th:text="${t.activo ? 'Sí' : 'No'}">
+                        </td>
+
+                        <td>
+
+                            <details>
+                                <summary>Editar</summary>
+
+                                <form method="post"
+                                      th:action="@{/web/tecnicos/{id}/editar(id=${t.id})}">
+
+                                    <div class="form-inline">
+
+                                        <input name="nombre"
+                                               th:value="${t.nombre}"
+                                               required>
+
+                                        <select name="especialidad">
+
+                                            <option th:each="e : ${especialidades}"
+                                                    th:value="${e}"
+                                                    th:text="${e}"
+                                                    th:selected="${e == t.especialidad}">
+                                            </option>
+
+                                        </select>
+
+                                        <label>
+                                            <input type="checkbox"
+                                                   name="activo"
+                                                   th:checked="${t.activo}">
+                                            Activo
+                                        </label>
+
+                                        <button type="submit">
+                                            Guardar
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </details>
+
+                            <form method="post"
+                                  th:action="@{/web/tecnicos/{id}/eliminar(id=${t.id})}"
+                                  onsubmit="return confirm('¿Eliminar este técnico?');">
+
+                                <button type="submit"
+                                        class="danger">
+                                    Eliminar
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Sistema de Gestión de Solicitudes |
+    Examen Final de Arquitectura de Software |
+    Nicolás Iván Chipana Alca
+</footer>
+
+</body>
+</html>

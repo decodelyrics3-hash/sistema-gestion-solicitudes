@@ -1,0 +1,18 @@
+@startuml
+actor Usuario
+participant ApiController
+participant SolicitudService
+participant Estados
+participant SolicitudRepository
+participant HistorialRepository
+participant ObservadorCliente
+Usuario -> ApiController: PATCH /solicitudes/{id}/estado
+ApiController -> SolicitudService: cambiar(id, version, destino)
+SolicitudService -> Estados: validar transición
+Estados --> SolicitudService: válida
+SolicitudService -> SolicitudRepository: guardar estado y versión
+SolicitudService -> HistorialRepository: registrar historial
+SolicitudService -> ObservadorCliente: notificar evento
+SolicitudService --> ApiController: solicitud actualizada
+ApiController --> Usuario: HTTP 200
+@enduml

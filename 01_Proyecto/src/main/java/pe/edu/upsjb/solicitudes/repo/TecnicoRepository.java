@@ -1,0 +1,1 @@
+package pe.edu.upsjb.solicitudes.repo;import pe.edu.upsjb.solicitudes.domain.*;import org.springframework.data.jpa.repository.JpaRepository; public interface TecnicoRepository extends JpaRepository<Tecnico,Long> {  }

@@ -1,0 +1,24 @@
+@startuml
+class Solicitud
+class Cliente
+class Tecnico
+class HistorialEstado
+interface Notificador
+class LegacyAdapter
+class NotificadorLegacy
+interface EstadoSolicitud
+class Estados
+interface Observador
+class ObservadorCliente
+class ObservadorAuditoria
+class SolicitudService
+Solicitud --> Cliente
+Solicitud --> Tecnico
+HistorialEstado --> Solicitud
+LegacyAdapter ..|> Notificador
+LegacyAdapter --> NotificadorLegacy
+ObservadorCliente ..|> Observador
+ObservadorAuditoria ..|> Observador
+SolicitudService --> EstadoSolicitud
+SolicitudService --> Observador
+@enduml

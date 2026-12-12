@@ -1,0 +1,1 @@
+package pe.edu.upsjb.solicitudes.patterns;import org.springframework.stereotype.Component;@Component public class LegacyAdapter implements Notificador {private final NotificadorLegacy legado=new NotificadorLegacy();public void notificar(String d,String m){legado.enviar(d,m);}}

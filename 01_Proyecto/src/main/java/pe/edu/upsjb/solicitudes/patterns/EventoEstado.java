@@ -1,0 +1,1 @@
+package pe.edu.upsjb.solicitudes.patterns;import pe.edu.upsjb.solicitudes.domain.Estado;import java.time.LocalDateTime;public record EventoEstado(Long id,Estado anterior,Estado nuevo,LocalDateTime fecha){}

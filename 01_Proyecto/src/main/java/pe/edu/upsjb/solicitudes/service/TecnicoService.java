@@ -1,0 +1,3 @@
+package pe.edu.upsjb.solicitudes.service;
+import pe.edu.upsjb.solicitudes.domain.*;import pe.edu.upsjb.solicitudes.repo.*;import org.springframework.stereotype.Service;import java.util.*;
+@Service public class TecnicoService {private final TecnicoRepository tr;private final SolicitudRepository sr;public TecnicoService(TecnicoRepository t,SolicitudRepository s){tr=t;sr=s;}public List<Tecnico> listar(){return tr.findAll();}public Tecnico guardar(Tecnico t){return tr.save(t);}public Tecnico actualizar(Long id,Tecnico t){Tecnico x=tr.findById(id).orElseThrow();x.nombre=t.nombre;x.especialidad=t.especialidad;x.activo=t.activo;return tr.save(x);}public void eliminar(Long id){if(sr.existsByTecnicoId(id))throw new IllegalStateException("Tecnico vinculado");tr.deleteById(id);}}
